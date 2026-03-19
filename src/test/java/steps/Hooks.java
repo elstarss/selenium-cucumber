@@ -18,16 +18,16 @@ public class Hooks {
     }
 
     @After
-    public void tearDown() {
-        DriverFactory.quitDriver();
-    }
-
-    @After
     public void takeScreenshotOnFailure(Scenario scenario) {
         if (scenario.isFailed()) {
             final byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
             scenario.attach(screenshot, "image/png", "Failure Screenshot");
         }
+    }
+
+    @After
+    public void tearDown() {
+        DriverFactory.quitDriver();
     }
 
 }

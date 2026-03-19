@@ -39,10 +39,11 @@
         <!-- Cucumber JUnit integration -->
         <dependency>
             <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-junit</artifactId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
             <version>7.15.0</version>
             <scope>test</scope>
         </dependency>
+
 
         <!-- Cucumber Gherkin parser -->
         <dependency>
@@ -51,8 +52,22 @@
             <version>27.0.0</version>
             <scope>test</scope>
         </dependency>
-
-
     </dependencies>
 
-</project>
+    <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.1.2</version>
+            <configuration>
+                <parallel>methods</parallel>
+                <threadCount>4</threadCount>
+                <useUnlimitedThreads>false</useUnlimitedThreads>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+
+
+        </project>
